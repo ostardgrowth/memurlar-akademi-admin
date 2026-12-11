@@ -871,7 +871,7 @@ export type AdminDashboard = {
     active_membership_count: number;
     paid_membership_count: number;
     price: number;
-    estimated_revenue: number;
+    collected_revenue?: number;
   }>;
   content_health: {
     active_topics: number;

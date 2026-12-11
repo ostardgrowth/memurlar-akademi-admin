@@ -133,7 +133,7 @@ export default function DashboardPage() {
   }, [token]);
 
   const topExamRevenue = useMemo(() => {
-    return Math.max(...(data?.exam_performance.map((item) => item.estimated_revenue) ?? [0]), 1);
+    return Math.max(...(data?.exam_performance.map((item) => item.collected_revenue ?? 0) ?? [0]), 1);
   }, [data]);
 
   const maxCoverageQuestionCount = useMemo(() => {
@@ -202,7 +202,7 @@ export default function DashboardPage() {
               hint="Bugün açılan hesap"
             />
             <DashboardMiniStat
-              label="Bugünkü Sipariş"
+              label="Bugünkü Tahsilatlar"
               value={numberFormatter.format(data?.today.orders ?? 0)}
               hint={currencyFormatter.format(data?.today.revenue ?? 0)}
             />
@@ -212,9 +212,9 @@ export default function DashboardPage() {
               hint={`${numberFormatter.format(data?.totals.questions ?? 0)} soru havuzda`}
             />
             <DashboardMiniStat
-              label="Toplam Sipariş"
+              label="Tamamlanan Sipariş"
               value={numberFormatter.format(data?.commerce.orders_total ?? 0)}
-              hint="Genel ticari hacim"
+              hint="Ödemesi tamamlanan siparişler"
             />
           </>
         )}
@@ -337,7 +337,7 @@ export default function DashboardPage() {
           <div className="mb-5">
             <h2 className="text-lg font-bold text-[var(--color-admin-ink)]">Sınav Performansı</h2>
             <p className="mt-1 text-sm text-[var(--color-admin-muted)]">
-              Aktif üyelik ve tahmini gelir tarafında en çok hareket alan sınavlar.
+              Aktif üye sayısına göre öne çıkan sınavlar ve tamamlanmış ödemeleri.
             </p>
           </div>
 
@@ -363,9 +363,9 @@ export default function DashboardPage() {
                     </div>
                     <div className="text-right">
                       <p className="text-sm font-bold text-[var(--color-admin-ink)]">
-                        {currencyFormatter.format(exam.estimated_revenue)}
+                        {currencyFormatter.format((exam.collected_revenue ?? 0))}
                       </p>
-                      <p className="text-xs text-[var(--color-admin-muted)]">Tahmini gelir</p>
+                      <p className="text-xs text-[var(--color-admin-muted)]">Tahsil edilen gelir</p>
                     </div>
                   </div>
 
@@ -373,7 +373,7 @@ export default function DashboardPage() {
                     <div
                       className="h-full rounded-full bg-[var(--color-admin-accent)]"
                       style={{
-                        width: `${Math.max((exam.estimated_revenue / topExamRevenue) * 100, 6)}%`,
+                        width: `${Math.max(((exam.collected_revenue ?? 0) / topExamRevenue) * 100, 6)}%`,
                       }}
                     />
                   </div>
